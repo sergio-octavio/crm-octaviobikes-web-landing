@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CRM Octavio Bikes - Sistema de gestión integral para talleres de bicicletas con seguridad enterprise-grade y encriptación AES-256">
+    <meta name="author" content="Octavio">
+
+    <!-- Open Graph / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CRM Octavio Bikes - Sistema de Gestión Profesional para Talleres">
+    <meta property="og:description" content="Sistema CRM completo con 8 módulos, seguridad enterprise-grade, encriptación AES-256 y arquitectura moderna. 100% funcional y listo para producción.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=1200&h=630&fit=crop">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CRM Octavio Bikes - Sistema de Gestión Profesional">
+    <meta name="twitter:description" content="Sistema CRM completo con seguridad enterprise-grade y arquitectura moderna">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=1200&h=630&fit=crop">
+
+    <title>CRM Octavio Bikes - Sistema de Gestión Profesional</title>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #60a5fa;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 20px 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: -60px auto 80px;
+            max-width: 1100px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        /* Section */
+        section {
+            padding: 100px 20px;
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+
+        /* Showcase Section */
+        .showcase-section {
+            background: white;
+        }
+
+        .showcase-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .showcase-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .showcase-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .showcase-content {
+            padding: 20px;
+        }
+
+        .showcase-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .showcase-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .showcase-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .showcase-features {
+            list-style: none;
+        }
+
+        .showcase-features li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: var(--dark);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .showcase-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .showcase-image-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .showcase-image-wrapper:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+        }
+
+        .showcase-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .showcase-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .zoom-icon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            opacity: 0.9;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .showcase-image-wrapper:hover .zoom-icon {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Features Grid */
+        .features-section {
+            background: var(--light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(37, 99, 235, 0.12);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-description {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Tech Stack */
+        .tech-section {
+            background: var(--dark);
+            color: white;
+        }
+
+        .tech-section h2 {
+            color: white;
+        }
+
+        .tech-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .tech-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .tech-category:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .tech-category-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s;
+        }
+
+        .tech-tag:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Security Section */
+        .security-section {
+            background: white;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .security-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+        }
+
+        .security-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .security-number {
+            background: rgba(255, 255, 255, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .security-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .security-description {
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .cta-description {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--light);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-tech {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .footer-tech span {
+            color: var(--gray);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 25px auto;
+            max-width: 600px;
+        }
+
+        .footer-bottom {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal-content {
+            position: relative;
+            max-width: 95%;
+            max-height: 95%;
+        }
+
+        .image-modal-content img {
+            width: 100%;
+            height: auto;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            background: white;
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .image-modal-close:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .showcase-item {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .showcase-item:nth-child(even) {
+                direction: ltr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .showcase-title {
+                font-size: 1.8rem;
+            }
+
+            .showcase-description {
+                font-size: 1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-modal-close {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Modal -->
+    <div class="image-modal" id="imageModal">
+        <div class="image-modal-content">
+            <button class="image-modal-close" id="closeModal">✕</button>
+            <img src="" alt="Vista ampliada" id="modalImage">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🚴 CRM Octavio Bikes</h1>
+            <p class="subtitle">Sistema de Gestión Integral Profesional para Talleres de Bicicletas</p>
+            <div class="badges">
+                <span class="badge">Next.js 14</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">Supabase</span>
+                <span class="badge">AES-256</span>
+                <span class="badge">Enterprise Security</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Módulos Completos</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Capas de Seguridad</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">43</div>
+            <div class="stat-label">Documentos Técnicos</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Funcional</div>
+        </div>
+    </div>
+
+    <!-- Showcase Section -->
+    <section class="showcase-section">
+        <div class="container">
+            <h2>El Sistema en Acción</h2>
+            <p class="section-subtitle">Explora cada módulo del CRM diseñado específicamente para talleres de bicicletas</p>
+
+            <!-- Dashboard -->
+            <div class="showcase-item">
+                <div class="showcase-content">
+                    <span class="showcase-badge">Vista Principal</span>
+                    <h3 class="showcase-title">Dashboard Inteligente</h3>
+                    <p class="showcase-description">
+                        Vista centralizada con métricas en tiempo real que muestra el estado completo del taller de un vistazo.
+                    </p>
+                    <ul class="showcase-features">
+                        <li>Resumen de clientes, bicicletas y stock</li>
+                        <li>Trabajos totales y pendientes en tiempo real</li>
+                        <li>Ingresos totales actualizados</li>
+                        <li>Listado de trabajos recientes con estados</li>
+                        <li>Acciones rápidas para operaciones comunes</li>
+                    </ul>
+                </div>
+                <div class="showcase-image-wrapper">
+                    <div class="zoom-icon">🔍</div>
+                    <img src="img/img-1.png" alt="Dashboard">
+                </div>
+            </div>
+
+            <!-- Clientes -->
+            <div class="showcase-item">
+                <div class="showcase-content">
+                    <span class="showcase-badge">Módulo 01</span>
+                    <h3 class="showcase-title">Gestión de Clientes</h3>
+                    <p class="showcase-description">
+                        Sistema completo de gestión de clientes con cards individuales mostrando toda la información relevante.
+                    </p>
+                    <ul class="showcase-features">
+                        <li>Base de datos completa con email y teléfono</li>
+                        <li>Contador de bicicletas y trabajos por cliente</li>
+                        <li>Búsqueda instantánea y filtros avanzados</li>
+                        <li>Fecha de registro de cada cliente</li>
+                        <li>Botones rápidos para ver detalles o crear trabajo</li>
+                    </ul>
+                </div>
+                <div class="showcase-image-wrapper">
+                    <div class="zoom-icon">🔍</div>
+                    <img src="img/img-6.png" alt="Gestión de Clientes">
+                </div>
+            </div>
+
+            <!-- Stock -->
+            <div class="showcase-item">
+                <div class="showcase-content">
+                    <span class="showcase-badge">Módulo 02</span>
+                    <h3 class="showcase-title">Control de Inventario</h3>
+                    <p class="showcase-description">
+                        Sistema inteligente de gestión de stock organizado por categorías con información detallada.
+                    </p>
+                    <ul class="showcase-features">
+                        <li>Productos organizados por categorías expandibles</li>
+                        <li>Códigos de producto únicos para cada item</li>
+                        <li>Stock actual, mínimo y alertas automáticas</li>
+                        <li>Precio unitario y valor total por producto</li>
+                        <li>Estado visual con indicadores OK/Bajo/Crítico</li>
+                    </ul>
+                </div>
+                <div class="showcase-image-wrapper">
+                    <div class="zoom-icon">🔍</div>
+                    <img src="img/img-7.png" alt="Control de Stock">
+                </div>
+            </div>
+
+            <!-- Trabajos -->
+            <div class="showcase-item">
+                <div class="showcase-content">
+                    <span class="showcase-badge">Módulo 03</span>
+                    <h3 class="showcase-title">Trabajos y Reparaciones</h3>
+                    <p class="showcase-description">
+                        Sistema completo de seguimiento con estados, métricas y acciones rápidas para cada reparación.
+                    </p>
+                    <ul class="showcase-features">
+                        <li>Métricas superiores: Total, Pendientes, En Progreso</li>
+                        <li>Estados visuales con colores (Verde, Amarillo, Azul)</li>
+                        <li>Información de cliente y bicicleta asociada</li>
+                        <li>Descripción del trabajo y precio total</li>
+                        <li>Botones para ver, generar mensaje y eliminar</li>
+                    </ul>
+                </div>
+                <div class="showcase-image-wrapper">
+                    <div class="zoom-icon">🔍</div>
+                    <img src="img/img-8.png" alt="Gestión de Trabajos">
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="showcase-item">
+                <div class="showcase-content">
+                    <span class="showcase-badge">Análisis</span>
+                    <h3 class="showcase-title">Estadísticas y Ganancias</h3>
+                    <p class="showcase-description">
+                        Panel de análisis financiero con gráficos interactivos que muestran la evolución del negocio.
+                    </p>
+                    <ul class="showcase-features">
+                        <li>Totales históricos desde el inicio del negocio</li>
+                        <li>Métricas anuales: Ingresos, Costes, Ganancias</li>
+                        <li>Gráfico de barras comparativo por mes</li>
+                        <li>Evolución del margen de ganancia</li>
+                        <li>Filtros por año para análisis histórico</li>
+                    </ul>
+                </div>
+                <div class="showcase-image-wrapper">
+                    <div class="zoom-icon">🔍</div>
+                    <img src="img/img-9.png" alt="Estadísticas">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2>Características Principales</h2>
+            <p class="section-subtitle">Funcionalidades diseñadas para optimizar cada aspecto de tu taller</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3 class="feature-title">Generador de Mensajes</h3>
+                    <p class="feature-description">
+                        Sistema automático que crea mensajes profesionales para clientes con formato WhatsApp.
+                        Incluye desglose de trabajos, piezas y totales. Un clic para copiar y enviar.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🛒</span>
+                    <h3 class="feature-title">Gestión de Compras</h3>
+                    <p class="feature-description">
+                        Registro completo de compras a proveedores con actualización automática del inventario.
+                        Estadísticas de gastos y historial detallado.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📝</span>
+                    <h3 class="feature-title">Plantillas Reutilizables</h3>
+                    <p class="feature-description">
+                        Plantillas de servicios comunes y observaciones recurrentes para ahorrar tiempo
+                        y mantener consistencia en tus descripciones.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3 class="feature-title">Reportes y Estadísticas</h3>
+                    <p class="feature-description">
+                        Análisis completo del negocio con métricas clave, gráficos interactivos y
+                        exportación de datos para análisis externo.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💾</span>
+                    <h3 class="feature-title">Backup Automático</h3>
+                    <p class="feature-description">
+                        Sistema de respaldo automático encriptado con recuperación point-in-time.
+                        Tus datos siempre seguros y recuperables.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🚲</span>
+                    <h3 class="feature-title">Gestión de Bicicletas</h3>
+                    <p class="feature-description">
+                        Registro detallado de cada bicicleta vinculada a su propietario con historial
+                        completo de mantenimiento y reparaciones.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="tech-section">
+        <div class="container">
+            <h2>Stack Tecnológico Moderno</h2>
+            <p class="section-subtitle">Construido con las mejores tecnologías de la industria</p>
+
+            <!-- html -->
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h3 class="tech-category-title">🎨 Frontend</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Next.js 14</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Tailwind CSS</span>
+                        <span class="tech-tag">shadcn/ui</span>
+                        <span class="tech-tag">Radix UI</span>
+                        <span class="tech-tag">Recharts</span>
+                        <span class="tech-tag">SWC</span>
+                        <span class="tech-tag">ESLint</span>
+                        <span class="tech-tag">Prettier</span>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">⚙️ Backend & Bases de Datos</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Next.js API Routes</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Prisma</span>
+                        <span class="tech-tag">Edge Functions</span>
+                        <span class="tech-tag">tRPC</span>
+                        <span class="tech-tag">REST / GraphQL</span>
+                        <span class="tech-tag">SQL Triggers</span>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">🔒 Seguridad</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AES-256-GCM</span>
+                        <span class="tech-tag">PBKDF2-SHA256</span>
+                        <span class="tech-tag">JWT</span>
+                        <span class="tech-tag">Row Level Security (RLS)</span>
+                        <span class="tech-tag">TLS 1.3</span>
+                        <span class="tech-tag">CSP / Security Headers</span>
+                        <span class="tech-tag">Secret Management</span>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">☁️ Infraestructura & DevOps</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Vercel</span>
+                        <span class="tech-tag">Supabase Cloud</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Cloudflare</span>
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">CI/CD (GitHub Actions)</span>
+                        <span class="tech-tag">Terraform</span>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">🧪 QA, Testing & Observability</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Jest / Vitest</span>
+                        <span class="tech-tag">Playwright</span>
+                        <span class="tech-tag">Cypress</span>
+                        <span class="tech-tag">Sentry</span>
+                        <span class="tech-tag">OpenTelemetry</span>
+                        <span class="tech-tag">Prometheus / Grafana</span>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">🔗 Integraciones & Herramientas</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Stripe</span>
+                        <span class="tech-tag">Twilio / WhatsApp API</span>
+                        <span class="tech-tag">SendGrid</span>
+                        <span class="tech-tag">Git / GitHub</span>
+                        <span class="tech-tag">npm / pnpm</span>
+                        <span class="tech-tag">Husky / lint-staged</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="security-section">
+        <div class="container">
+            <h2>Arquitectura de Seguridad Enterprise</h2>
+            <p class="section-subtitle">6 capas de seguridad que protegen tus datos sensibles</p>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-number">1</div>
+                    <h3 class="security-title">Transporte</h3>
+                    <p class="security-description">
+                        TLS 1.3 con Perfect Forward Secrecy. HTTPS obligatorio con headers de seguridad configurados.
+                    </p>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-number">2</div>
+                    <h3 class="security-title">Autenticación</h3>
+                    <p class="security-description">
+                        Sistema whitelist + Supabase Auth con JWT. Validación robusta de contraseñas.
+                    </p>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-number">3</div>
+                    <h3 class="security-title">Autorización</h3>
+                    <p class="security-description">
+                        Row Level Security (RLS) en todas las tablas. Control granular a nivel de fila.
+                    </p>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-number">4</div>
+                    <h3 class="security-title">Encriptación</h3>
+                    <p class="security-description">
+                        AES-256-GCM (Military-grade) para datos sensibles. Key derivation con PBKDF2.
+                    </p>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-number">5</div>
+                    <h3 class="security-title">Validación</h3>
+                    <p class="security-description">
+                        Zod schemas cliente + servidor. Sanitización y prevención de injection.
+                    </p>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-number">6</div>
+                    <h3 class="security-title">Auditoría</h3>
+                    <p class="security-description">
+                        Logs completos de auditoría. Detección de anomalías y alertas automáticas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Quieres saber más?</h2>
+            <p class="cta-description">
+                Este proyecto demuestra la capacidad de desarrollar sistemas completos y profesionales
+                con arquitectura moderna, seguridad enterprise-grade y mejores prácticas de la industria.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://www.linkedin.com/in/sergiooctavio" class="btn btn-primary" target="_blank">
+                    💼 Conectar en LinkedIn
+                </a>
+                <a href="mailto:info.sergiooctaviomancebo@gmail.com" class="btn btn-secondary" target="_blank" rel="noopener">✉️ Contacto: info.sergiooctaviomancebo@gmail.com</a>
+
+                 
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 class="footer-title">CRM Octavio Bikes</h3>
+            <div class="footer-tech">
+                <span>Next.js</span>
+                <span>•</span>
+                <span>TypeScript</span>
+                <span>•</span>
+                <span>Supabase</span>
+                <span>•</span>
+                <span>Tailwind CSS</span>
+            </div>
+            <div class="footer-divider"></div>
+            <p class="footer-bottom">
+                Desarrollado con ❤️ por Octavio<br>
+                © 2025 Todos los derechos reservados
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.getElementById('closeModal');
+
+        document.querySelectorAll('.showcase-image-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                modalImg.src = img.src;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
